@@ -18,10 +18,13 @@ runs:
         TERRAFORM_DOCS_VERSION: ${{ inputs.terraform-docs-version }}
 
     - name: Configure terraform-docs
+      id: configure
       run: ${{ github.action_path }}/src/emit_terraform_docs_yml.sh
       shell: sh
 
     - name: Lint Terraform Module Documentation
       run: |-
-        terraform-docs --output-check .
+        terraform-docs --config "${CONFIG}" --output-check .
       shell: sh
+      env:
+        CONFIG: ${{ steps.configure.outputs.config }}
