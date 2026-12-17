@@ -12,14 +12,14 @@ runs:
   using: composite
   steps:
     - name: Setup terraform-docs
-      run: ${{ github.action_path }}/src/setup_terraform_docs.sh
+      run: ${{ github.action_path }}/src/setup-terraform-docs.sh
       shell: sh
       env:
         TERRAFORM_DOCS_VERSION: ${{ inputs.terraform-docs-version }}
 
     - name: Configure terraform-docs
       id: configure
-      run: ${{ github.action_path }}/src/emit_terraform_docs_yml.sh
+      run: ${{ github.action_path }}/src/emit-terraform-docs-yml.sh
       shell: sh
 
     - name: Lint Terraform Module Documentation

@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# src/emit_terraform_docs_yml.sh
+# src/emit-terraform-docs-yml.sh
 #
 # Choose the terraform-docs configuration for the lint step. A repository with
 # its own configuration keeps it. Any other repository gets the default below,

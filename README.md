@@ -23,3 +23,9 @@ jobs:
       - name: Lint Terraform Module Documentation
         uses: craigsloggett/lint-terraform-docs@v1
 ```
+
+## Inputs
+
+| Input                    | Required | Default  | Description                           |
+| ------------------------ | -------- | -------- | ------------------------------------- |
+| `terraform-docs-version` | No       | `0.24.0` | The version of terraform-docs to use. |
