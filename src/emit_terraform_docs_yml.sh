@@ -1,23 +1,35 @@
 #!/bin/sh
+#
+# src/emit_terraform_docs_yml.sh
+#
+# Choose the terraform-docs configuration for the lint step. A repository with
+# its own configuration keeps it. Any other repository gets the default below,
+# written outside the workspace so the checkout stays clean.
 
-set -eu
+set -euf
 
-# Check if a terraform-docs configuration already exists in the workspace.
+: "${RUNNER_TEMP:?RUNNER_TEMP is required}"
+: "${GITHUB_OUTPUT:?GITHUB_OUTPUT is required}"
+
 for file in \
   .terraform-docs.yml \
   .terraform-docs.yaml \
   .config/terraform-docs.yml \
   .config/terraform-docs.yaml; do
   if [ -f "${file}" ]; then
-    echo "Found existing terraform-docs config: ${file}"
+    printf '%s\n' "Found an existing terraform-docs configuration: ${file}"
+    printf '%s\n' "config=${file}" >>"${GITHUB_OUTPUT}"
     exit 0
   fi
 done
 
-# No existing config found — emit the default.
-echo "No terraform-docs config found, emitting default .terraform-docs.yml"
+config_dir="${RUNNER_TEMP}/lint-terraform-docs"
+config="${config_dir}/.terraform-docs.yml"
 
-cat >.terraform-docs.yml <<'EOF'
+printf '%s\n' "No terraform-docs configuration found, writing the default to ${config}"
+mkdir -p "${config_dir}"
+
+cat >"${config}" <<'EOF'
 formatter: markdown table
 
 recursive:
@@ -43,3 +55,5 @@ output:
 settings:
   lockfile: false
 EOF
+
+printf '%s\n' "config=${config}" >>"${GITHUB_OUTPUT}"
